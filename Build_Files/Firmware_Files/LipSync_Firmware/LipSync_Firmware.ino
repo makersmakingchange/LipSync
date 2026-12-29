@@ -977,6 +977,9 @@ void usbCheckConnection(void) {
     }
     usbConnectTimerId[0] = usbConnectTimer.setTimeout(g_usbConnectDelay, usbCheckConnection);  // Keep retrying connection until USB connection is made
   } else {
+    if (screen.noUsbPageShown) {
+      clearSplashScreen();  // Remove the USB error page once the connection is back
+    }
     readyToUse();  // TODO
   }
 }

@@ -119,6 +119,7 @@ public:
   void enableTimeout();
 
   bool showCenterResetComplete = false;
+  bool noUsbPageShown = false;  // true while the USB error page is on the screen
 
 private:
   Adafruit_SSD1306 _display = Adafruit_SSD1306(CONF_SCREEN_WIDTH, CONF_SCREEN_HEIGHT, &Wire, OLED_RESET);
@@ -902,6 +903,7 @@ void LSScreen::selectMenuItem() {
 void LSScreen::setupDisplay() {
   _display.clearDisplay();
   _scrollOn = false;
+  noUsbPageShown = false;
 
   _display.setTextSize(2);                              // 2x scale text
   _display.setTextColor(SSD1306_WHITE, SSD1306_BLACK);  // Draw white text on solid black background
@@ -1736,6 +1738,7 @@ void LSScreen::noUsbPage(void) {
   if (USB_DEBUG) { Serial.println("USBDEBUG: LSScreen::noUsbPage()"); }
 
   setupDisplay();
+  noUsbPageShown = true;
   _display.println("No USB.");
   _display.println("Use menu");
   _display.println("to change");
